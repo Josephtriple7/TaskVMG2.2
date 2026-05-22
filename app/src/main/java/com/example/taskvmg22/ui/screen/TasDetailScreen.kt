@@ -154,15 +154,18 @@ fun TaskDetailScreen(
                     Button(
                         modifier = Modifier.weight(1f),
                         onClick = {
-                            viewModel.addTask(
-                                Task(
-                                    id = viewModel.id.toInt(),
-                                    title = viewModel.title,
-                                    description = viewModel.description,
-                                    priority = viewModel.priority.toInt(),
-                                    completed = viewModel.completed
-                                )
+                            val task = Task(
+                                id = viewModel.id.toInt(),
+                                title = viewModel.title,
+                                description = viewModel.description,
+                                priority = viewModel.priority.toInt(),
+                                completed = viewModel.completed
                             )
+                            if (taskId == -1) {
+                                viewModel.addTask(task)
+                            } else {
+                                viewModel.updateTask(task)
+                            }
                             navController.popBackStack()
                         }
                     ) {

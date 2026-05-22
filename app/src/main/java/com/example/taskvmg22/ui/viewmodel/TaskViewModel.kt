@@ -71,4 +71,8 @@ class TaskViewModel : ViewModel() {
             if (it.id == task.id) it.copy(completed = !it.completed) else it
         }
     }
+    fun updateTask(task: Task) {
+        repository.updateTask(task)
+        _tasks.value = repository.getTasks().toList()
+    }
 }

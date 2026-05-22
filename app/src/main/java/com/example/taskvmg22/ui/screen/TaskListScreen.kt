@@ -83,7 +83,10 @@ fun TaskListScreen(navController: NavController,
                     Card(
                         modifier = Modifier
                             .padding(vertical = 8.dp)
-                            .fillMaxWidth()
+                            .fillMaxWidth(),
+                        onClick = {
+                            navController.navigate(TaskDetail(taskId = task.id))
+                        }
                     )
                     {
                         Row(
